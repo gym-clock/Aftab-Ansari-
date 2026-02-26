@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gym Clock</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    transition:0.5s;
+}
+
+.container{
+    margin-top:100px;
+}
+
+#clock{
+    font-size:60px;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+button, select, input{
+    padding:10px 15px;
+    margin:5px;
+    font-size:16px;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    opacity:0.8;
+}
+
+/* 10 Themes */
+.theme1{background:#111;color:#00ffcc;}
+.theme2{background:#1a1a1a;color:#ff3c3c;}
+.theme3{background:#0f2027;color:#f5af19;}
+.theme4{background:#141e30;color:#00c6ff;}
+.theme5{background:#2c3e50;color:#ecf0f1;}
+.theme6{background:#000;color:#39ff14;}
+.theme7{background:#232526;color:#ff512f;}
+.theme8{background:#373B44;color:#4286f4;}
+.theme9{background:#1e130c;color:#f7971e;}
+.theme10{background:#42275a;color:#fbc2eb;}
+</style>
+</head>
+<body class="theme1">
+
+<div class="container">
+    <h1>💪 Gym Clock</h1>
+
+    <input type="time" id="startTime">
+    <br>
+
+    <div id="clock">00:00:00</div>
+
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+
+    <br><br>
+
+    <select onchange="changeTheme(this.value)">
+        <option value="theme1">Theme 1</option>
+        <option value="theme2">Theme 2</option>
+        <option value="theme3">Theme 3</option>
+        <option value="theme4">Theme 4</option>
+        <option value="theme5">Theme 5</option>
+        <option value="theme6">Theme 6</option>
+        <option value="theme7">Theme 7</option>
+        <option value="theme8">Theme 8</option>
+        <option value="theme9">Theme 9</option>
+        <option value="theme10">Theme 10</option>
+    </select>
+</div>
+
+<script>
+let timer;
+let seconds = 0;
+let running = false;
+
+function startTimer(){
+    if(running) return;
+
+    let inputTime = document.getElementById("startTime").value;
+    if(inputTime){
+        let parts = inputTime.split(":");
+        seconds = parseInt(parts[0])*3600 + parseInt(parts[1])*60;
+    }
+
+    running = true;
+    timer = setInterval(()=>{
+        seconds++;
+        displayTime();
+    },1000);
+}
+
+function pauseTimer(){
+    running = false;
+    clearInterval(timer);
+}
+
+function resetTimer(){
+    running = false;
+    clearInterval(timer);
+    seconds = 0;
+    displayTime();
+}
+
+function displayTime(){
+    let hrs = Math.floor(seconds/3600);
+    let mins = Math.floor((seconds%3600)/60);
+    let secs = seconds%60;
+
+    document.getElementById("clock").innerText =
+        String(hrs).padStart(2,'0') + ":" +
+        String(mins).padStart(2,'0') + ":" +
+        String(secs).padStart(2,'0');
+}
+
+function changeTheme(theme){
+    document.body.className = theme;
+}
+</script>
+
+</body>
+</html>
